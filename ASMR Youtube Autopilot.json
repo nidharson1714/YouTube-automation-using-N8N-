@@ -1,0 +1,302 @@
+{
+  "name": "ASMR Youtube Autopilot",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "96a8d06e-a77d-4a38-9326-be80669d2cdf",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "=So satisfying 🤤 #asmr\n",
+        "regionCode": "US",
+        "categoryId": "24",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        0
+      ],
+      "id": "24c34cda-cdea-4322-856d-c08a5b98df2f",
+      "name": "YouTube1",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "y5H95pZ51hkkM70P",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Create a prompt for an ASMR Youtube video that I will pass into Google Veo3 so it can generate a hyper realistic ASMR video with sound. Make sure to start it with \"Generate a single, ultra-realistic 8-second ASMR video....\"",
+        "options": {
+          "systemMessage": "You specialize in creating prompts for hyperrealistic ASMR style videos. Here is an example prompt you came up with:\n\nGenerate a single, ultra-realistic 8-second ASMR video. The scene features a close-up, eye-level shot of a sharp, highly polished chef's knife slowly and smoothly slicing through a perfectly formed, transparent, luminescent, and glassy fruit (Veo3 can choose a visually appealing fruit like a strawberry, kiwi, or grape).\\n\\nThe fruit rests centrally on an authentic, rustic wooden cutting board with prominent, natural grain and a warm, inviting tone. The cutting board should show subtle signs of use but remain clean and appealing.\\n\\nAs the knife cuts, the fruit's interior should subtly illuminate with a soft, ethereal glow, emphasizing its translucent, crystalline structure. Focus on the delicate separation of the fruit as the blade passes through.\\n\\nAudio: The primary sound should be a hyper-realistic, satisfying \\\"slicing\\\" sound, meticulously captured to sound like a knife cutting through a very ripe, juicy fruit (e.g., the crisp tear of a perfectly ripe melon, or the subtle give of a soft plum). This sound should be accompanied by a faint, delicate, and resonant \\\"ping\\\" or \\\"tinkle\\\" as if the knife is interacting with a fragile, glass-like material, adding to the unique ASMR quality. No other background noise, music, or dialogue.\\n\\nCamera: Static, clean, and focused. The lighting should be soft, diffused, and primarily aimed at highlighting the fruit's glassy texture and the reflections on the knife and cutting board. Ensure a very shallow depth of field, with the focus sharply on the cutting action itself.\\n\\nOverall Tone: Clean, minimalist, mesmerizing, and deeply satisfying ASMR. The aim is to create an almost hypnotic effect through visual and auditory clarity. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "686360aa-8db4-4bfc-a9ed-fd51b31bce64",
+      "name": "Prompt AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        224,
+        240
+      ],
+      "id": "3093dc65-ca8c-4710-998a-100e11ee42ab",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "V6jceUyMGF94TXLx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.pexels.com/videos/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        576,
+        0
+      ],
+      "id": "ea6588a6-02e1-4446-a1ac-ef2096870969",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gqdNUKkv9zfNiVPl",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.videos[0].video_files[0].link }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        784,
+        0
+      ],
+      "id": "e1743ede-db9b-447d-a881-418214c64dfa",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1p2uQRQ6OrJfxRvJ4t9V6FMreXg2Ara4vOwwN_foZmAc",
+          "mode": "list",
+          "cachedResultName": " YouTubeIdeas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1p2uQRQ6OrJfxRvJ4t9V6FMreXg2Ara4vOwwN_foZmAc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1p2uQRQ6OrJfxRvJ4t9V6FMreXg2Ara4vOwwN_foZmAc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Idea": "title",
+            "Caption": "description",
+            "Environment": "search query",
+            "Status": "Uploaded",
+            "Final Output": "={{ $json.uploadId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Idea",
+              "displayName": "Idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Caption",
+              "displayName": "Caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Environment",
+              "displayName": "Environment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Final Output",
+              "displayName": "Final Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1312,
+        0
+      ],
+      "id": "fe13f7da-81b9-42a0-9c30-09a118d16ee4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "65tfHq8yzZgvmDzr",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prompt AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt AI Agent": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prompt AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "YouTube1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8bcaa538-9090-46d1-85f3-8c1f922324ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1f95924b74104bf110d738ddd35097ebb43cbfc9226b2723a1842a6a0dcd57bf"
+  },
+  "id": "QcWHvXwf1itxBI4P",
+  "tags": []
+}
